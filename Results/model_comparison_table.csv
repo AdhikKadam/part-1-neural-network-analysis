@@ -1,0 +1,5 @@
+Experiment,Hidden Layers,Neurons (per layer),Learning Rate,Batch Size,Epochs,Activation,Train Accuracy,Test Accuracy
+Exp 1 (Baseline),2,64,0.001,32,50,ReLU,100.00%,97.50%
+Exp 2 (High Capacity),4,128,0.001,32,50,ReLU,100.00%,97.75%
+Exp 3 (Fast Learning & Tanh),2,64,0.01,128,50,Tanh,100.00%,97.00%
+Exp 4 (Shallow & Long Train),1,32,0.0005,64,150,Sigmoid (Logistic),98.50%,98.25%

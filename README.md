@@ -1,7 +1,9 @@
 # part-1-neural-network-analysis
-## Task 1: Dataset Understanding
+## **Task 1: Dataset Understanding**
 
 ### 1. Number of Rows and Columns
+
+Data Source - '**customer_churn_nn.csv**' provided in google drive.
 
 The dataset contains **2000 rows** (customers) and **17 columns** (16 input features + 1 target variable).
 
@@ -45,7 +47,7 @@ The target variable (`churn`) is distributed as follows:
 ========================================================
 
 
-## Task 2: Data Preprocessing. 
+## **Task 2: Data Preprocessing.** 
 I have processed the data and saved it as ready-to-use CSV files for the Neural Network.
 
 ### 1. Handling Missing Values
@@ -173,3 +175,44 @@ Out of the 400 customers in the test set, here is what the model predicted:
 By using a Neural Network with balanced class weights, we built a highly sensitive **"early warning system"**.
 
 While the model has a high False Positive rate (it falsely flags quite a few retained customers as potential churners), **it successfully catches 83% of the actual churners**. In a real business scenario, this is highly desirable: it is much cheaper to accidentally send a promotional discount to a customer who wasn't going to leave (False Positive) than it is to completely lose a high-value customer because the model failed to predict their churn (False Negative).
+
+================================================
+## **Task 5: Hyperparameter Experimentation**
+
+I have run a series of hyperparameter experiments directly on your provided `customer_churn_nn.csv` dataset. I trained an Artificial Neural Network (Multi-Layer Perceptron) using various architectures and parameters.
+
+Results are captured in [model_comparision_table.csv](Results/model_comparision_table.csv)
+
+
+### Analysis of the Configurations
+
+1. **Experiment 1 (Baseline)**:
+Using a standard setup (2 layers, 64 neurons, ReLU), the model perfectly memorized the training set (100% accuracy) but generalized fairly well with a 97.50% test accuracy. The gap between train and test indicates slight overfitting.
+2. **Experiment 2 (High Capacity)**:
+Increasing the network to 4 hidden layers and 128 neurons per layer barely increased test performance (97.75%). For this dataset, building a massive network didn't yield significant improvements and only cost more computational power.
+3. **Experiment 3 (Fast Learning & Tanh)**:
+Increasing the learning rate to `0.01` and widening the batch size to `128` (along with using a `Tanh` activation) caused a slight drop in testing accuracy (97.00%). A larger batch size and a faster learning rate caused the model to optimize too quickly, making it slightly worse at generalizing to unseen data.
+4. **Experiment 4 (Shallow & Long Train)**:
+By severely reducing the model complexity (only 1 hidden layer with 32 neurons), reducing the learning rate (`0.0005`), changing the activation to `Logistic` (Sigmoid), and tripling the epochs (`150`), the model hit the **best test accuracy (98.25%)**. Because it was a simpler model, it avoided overfitting (indicated by Train Accuracy dropping to 98.50%) and generalized significantly better to the test data.
+
+===============================================
+## **Task 6: Final Reflection**
+
+Here is a clear and concise reflection addressing the four questions based on the concepts of neural networks and the experiments we ran in Task 5:
+
+**1. What role do weights and biases play in the model?**
+Weights and biases are the learnable parameters of a neural network. **Weights** determine the strength or importance of the connection between two neurons, deciding how much influence an input feature has on the output. **Biases** act like an intercept in a linear equation; they shift the activation function to the left or right, allowing the network to output non-zero values even when all input features are zero. Together, they allow the model to adjust and "learn" the optimal mapping from inputs to the correct outputs.
+
+**2. Why is an activation function required?**
+An activation function is required to introduce **non-linearity** into the network. If a neural network only applied weights and biases without an activation function, every layer would just be a linear transformation. No matter how many hidden layers the model had, it would mathematically collapse into a single-layer linear regression model. Activation functions (like ReLU, Tanh, or Sigmoid) allow the network to learn and approximate highly complex, non-linear patterns in the data (such as the nuanced behaviors of a churning customer).
+
+**3. What happens when the learning rate is too high or too low?**
+
+* **Too High:** The optimizer takes steps that are too large during gradient descent. This causes the model to overshoot the optimal solution (the global minimum), resulting in erratic performance, failure to converge, or even worsening accuracy (as seen slightly in Experiment 3).
+* **Too Low:** The optimizer takes incredibly tiny steps. While it will likely converge, training becomes extremely slow and computationally expensive. Furthermore, a very small learning rate increases the risk of the model getting "stuck" in a sub-optimal local minimum rather than finding the best overall solution.
+
+**4. Did your model show signs of underfitting or overfitting? Explain.**
+The initial models in Task 5 (Baseline and High Capacity) showed clear signs of **mild overfitting**.
+
+* **Explanation:** In Experiments 1 and 2, the training accuracy reached a perfect 100.00%, while the testing accuracy hovered around 97.50% - 97.75%. This gap indicates that the model's capacity was too large; it essentially "memorized" the exact noise and specifics of the training data rather than just learning general trends.
+* **Resolution:** When we simplified the network to just 1 hidden layer with 32 neurons (Experiment 4), the training accuracy dropped to 98.50%, but the test accuracy *increased* to 98.25%. Shrinking the gap between training and testing performance proved that reducing model complexity successfully mitigated the overfitting.

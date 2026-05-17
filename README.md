@@ -136,6 +136,8 @@ At the top of my response, you will see two generated plots:
 
 ### 1. Overall Accuracy and Loss
 
+![Confusion Matrix](Results/training_history.png)   
+
 * **Training Data:** Accuracy = 83.44% | Loss = 0.3302
 * **Testing Data:** Accuracy = 83.00% | Loss = 0.3460
 
